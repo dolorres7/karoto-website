@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f2f7">
+  <script>
+    // Light or dark before anything draws: the visitor's pick, else the system's.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("karoto-theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <title>Karoto — Recipes, laid out as you cook</title>
   <meta name="description" content="Karoto turns your recipes into a clear, step-by-step tree, so you always know what to do next. A free cookbook, meal planner and grocery list for iPhone, iPad and Mac.">
   <link rel="icon" type="image/png" href="assets/karoto-icon.png">
@@ -13,7 +25,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2026-11-25">
 </head>
 <body>
 
@@ -28,6 +40,10 @@
         <a href="#features">Features</a>
         <a href="/help">Help Center</a>
         <a href="mailto:karoto.support@gmail.com">Contact</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" data-theme-toggle>
+          <i class="ph ph-moon" aria-hidden="true"></i>
+          <i class="ph ph-sun" aria-hidden="true"></i>
+        </button>
         <a class="button" href="#download">Download</a>
       </nav>
     </div>
@@ -43,9 +59,9 @@
       </div>
 
       <div class="hero-frames" aria-hidden="true">
-        <div class="phone hero-right"><img class="screen" src="assets/hero-right.PNG" alt=""><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
-        <div class="phone hero-left"><img class="screen" src="assets/hero-left.PNG" alt=""><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
-        <div class="phone hero-middle"><img class="screen" src="assets/hero-middle.png" alt=""><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+        <div class="phone hero-right"><picture><source srcset="assets/hero-right-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/hero-right.PNG" alt=""></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+        <div class="phone hero-left"><picture><source srcset="assets/hero-left-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/hero-left.PNG" alt=""></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+        <div class="phone hero-middle"><picture><source srcset="assets/hero-middle-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/hero-middle.png" alt=""></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
       </div>
 
       <div class="download">
@@ -71,7 +87,7 @@
           <div class="grid grid-3">
             <article class="feature">
               <div class="card shot">
-                <div class="phone phone-card" data-zoom><img class="screen" src="assets/recipe-tree-1.png" alt="A recipe tree in Karoto"><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+                <div class="phone phone-card" data-zoom><picture><source srcset="assets/recipe-tree-1-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/recipe-tree-1.png" alt="A recipe tree in Karoto"></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
               </div>
               <div class="feature-text">
                 <h3>Know what goes where.</h3>
@@ -80,7 +96,7 @@
             </article>
             <article class="feature">
               <div class="card shot">
-                <div class="phone phone-card" data-zoom><img class="screen" src="assets/recipe-tree-2.PNG" alt="A recipe in sections"><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+                <div class="phone phone-card" data-zoom><picture><source srcset="assets/recipe-tree-2-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/recipe-tree-2.PNG" alt="A recipe in sections"></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
               </div>
               <div class="feature-text">
                 <h3>Big recipes, in small pieces.</h3>
@@ -89,7 +105,7 @@
             </article>
             <article class="feature">
               <div class="card shot">
-                <div class="phone phone-card" data-zoom><img class="screen" src="assets/recipe-tree-3.PNG" alt="Writing a recipe in Karoto"><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+                <div class="phone phone-card" data-zoom><picture><source srcset="assets/recipe-tree-3-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/recipe-tree-3.PNG" alt="Writing a recipe in Karoto"></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
               </div>
               <div class="feature-text">
                 <h3>A home for recipes you invent.</h3>
@@ -109,7 +125,7 @@
           <div class="grid grid-2">
             <article class="feature">
               <div class="card shot shot-square">
-                <div class="phone phone-large phone-show-bottom" data-zoom><img class="screen" src="assets/add-recipes.PNG" alt="Adding a recipe from a link, text or screenshot"><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+                <div class="phone phone-large phone-show-bottom" data-zoom><picture><source srcset="assets/add-recipes-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/add-recipes.PNG" alt="Adding a recipe from a link, text or screenshot"></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
               </div>
               <div class="feature-text">
                 <h3>A recipe from wherever it lives.</h3>
@@ -118,7 +134,7 @@
             </article>
             <article class="feature">
               <div class="card shot shot-square">
-                <div class="phone phone-large phone-show-top" data-zoom><img class="screen" src="assets/apple-intelligence.PNG" alt="Apple Intelligence grouping ingredients into steps"><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+                <div class="phone phone-large phone-show-top" data-zoom><picture><source srcset="assets/apple-intelligence-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/apple-intelligence.PNG" alt="Apple Intelligence grouping ingredients into steps"></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
               </div>
               <div class="feature-text">
                 <h3>Sorted into steps for you.</h3>
@@ -138,7 +154,7 @@
           <div class="grid grid-3">
             <article class="feature">
               <div class="card shot">
-                <div class="phone phone-card phone-cook" data-zoom><img class="screen" src="assets/cook-mode-1.PNG" alt="Cook Mode showing one step"><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+                <div class="phone phone-card phone-cook" data-zoom><picture><source srcset="assets/cook-mode-1-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/cook-mode-1.PNG" alt="Cook Mode showing one step"></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
               </div>
               <div class="feature-text">
                 <h3>Only what this step needs.</h3>
@@ -147,7 +163,7 @@
             </article>
             <article class="feature">
               <div class="card shot">
-                <div class="phone phone-card phone-cook" data-zoom><img class="screen" src="assets/cook-mode-2.PNG" alt="Hands-free Cook Mode"><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+                <div class="phone phone-card phone-cook" data-zoom><picture><source srcset="assets/cook-mode-2-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/cook-mode-2.PNG" alt="Hands-free Cook Mode"></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
               </div>
               <div class="feature-text">
                 <h3>Messy hands? No problem.</h3>
@@ -156,8 +172,8 @@
             </article>
             <article class="feature">
               <div class="card shot">
-                <div class="phone phone-live live-1" data-zoom><img class="screen" src="assets/live-activity-1.PNG" alt="A cooking timer in the Dynamic Island"><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
-                <div class="phone phone-live live-2" data-zoom><img class="screen" src="assets/live-activity-2.PNG" alt="A cooking step on the Lock Screen"><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+                <div class="phone phone-live live-1" data-zoom><picture><source srcset="assets/live-activity-1-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/live-activity-1.PNG" alt="A cooking timer in the Dynamic Island"></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+                <div class="phone phone-live live-2" data-zoom><picture><source srcset="assets/live-activity-2-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/live-activity-2.PNG" alt="A cooking step on the Lock Screen"></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
               </div>
               <div class="feature-text">
                 <h3>Live Activities.</h3>
@@ -177,7 +193,7 @@
           <div class="grid grid-3">
             <article class="feature">
               <div class="card shot">
-                <div class="phone phone-card" data-zoom><img class="screen" src="assets/meal-plan-1.PNG" alt="The week's Meal Plan"><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+                <div class="phone phone-card" data-zoom><picture><source srcset="assets/meal-plan-1-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/meal-plan-1.PNG" alt="The week's Meal Plan"></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
               </div>
               <div class="feature-text">
                 <h3>A week that adjusts to you.</h3>
@@ -186,7 +202,7 @@
             </article>
             <article class="feature">
               <div class="card shot">
-                <div class="phone phone-card" data-zoom><img class="screen" src="assets/meal-plan-2.PNG" alt="Meals without a recipe in the Meal Plan"><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+                <div class="phone phone-card" data-zoom><picture><source srcset="assets/meal-plan-2-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/meal-plan-2.PNG" alt="Meals without a recipe in the Meal Plan"></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
               </div>
               <div class="feature-text">
                 <h3>Room for the real week.</h3>
@@ -195,8 +211,8 @@
             </article>
             <article class="feature">
               <div class="card shot">
-                <div class="widget widget-1" data-zoom><img src="assets/widget-1.png" alt="The Meal Plan widget"></div>
-                <div class="widget widget-2" data-zoom><img src="assets/widget-2.png" alt="The Meal Plan widget after a meal is cooked"></div>
+                <div class="widget widget-1" data-zoom><picture><source srcset="assets/widget-1-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img src="assets/widget-1.png" alt="The Meal Plan widget"></picture></div>
+                <div class="widget widget-2" data-zoom><picture><source srcset="assets/widget-2-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img src="assets/widget-2.png" alt="The Meal Plan widget after a meal is cooked"></picture></div>
               </div>
               <div class="feature-text">
                 <h3>Home Screen widget.</h3>
@@ -269,15 +285,15 @@
             </header>
             <div class="devices" aria-hidden="true">
               <div class="device-ipad">
-                <img class="screen" src="assets/ipad.PNG" alt="">
+                <picture><source srcset="assets/ipad-dark.png" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/ipad.PNG" alt=""></picture>
                 <img class="bezel" src="assets/ipad-bezel.png" alt="">
               </div>
               <div class="device-mac">
-                <img class="screen" src="assets/mac.png" alt="">
+                <picture><source srcset="assets/mac-dark.png" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/mac.png" alt=""></picture>
                 <img class="bezel" src="assets/mac-bezel.png" alt="">
               </div>
               <div class="device-iphone">
-                <img class="screen" src="assets/iphone.PNG" alt="">
+                <picture><source srcset="assets/iphone-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/iphone.PNG" alt=""></picture>
                 <img class="bezel" src="assets/iphone-bezel.png" alt="">
               </div>
             </div>
@@ -389,7 +405,7 @@
             </div>
           </div>
           <div class="cta-phone" aria-hidden="true">
-            <div class="phone"><img class="screen" src="assets/hero-middle.png" alt=""><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
+            <div class="phone"><picture><source srcset="assets/hero-middle-dark.PNG" media="(prefers-color-scheme: dark)" data-dark><img class="screen" src="assets/hero-middle.png" alt=""></picture><img class="bezel" src="assets/iphone-bezel.png" alt=""></div>
           </div>
         </div>
       </section>
@@ -422,7 +438,8 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
-  <script src="js/lightbox.js"></script>
+  <script src="js/theme.js?v=2026-11-25"></script>
+  <script src="js/main.js?v=2026-11-25"></script>
+  <script src="js/lightbox.js?v=2026-11-25"></script>
 </body>
 </html>

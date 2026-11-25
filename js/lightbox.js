@@ -33,7 +33,8 @@ function show(index) {
   current = (index + shots.length) % shots.length;
   const shot = shots[current];
   const image = shot.querySelector("img");
-  screen.src = image.getAttribute("src");
+  // The one showing — the dark version in dark mode.
+  screen.src = image.currentSrc || image.getAttribute("src");
   screen.alt = image.alt;
   // The card's own title says what's on screen.
   caption.textContent = shot.closest(".feature")?.querySelector("h3")?.textContent ?? "";
@@ -90,4 +91,14 @@ document.addEventListener("keydown", (event) => {
     event.preventDefault();
     buttons[(at + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
   }
+});
+
+// The system switched to light or dark while one is open: it follows, as
+// soon as the card's own screenshot has changed over.
+window.addEventListener("themechange", () => {
+  if (box.hidden || current < 0) return;
+  const at = current;
+  shots[at].querySelector("img").addEventListener("load", () => {
+    if (!box.hidden && current === at) show(at);
+  }, { once: true });
 });

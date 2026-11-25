@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f2f7">
+  <script>
+    // Light or dark before anything draws: the visitor's pick, else the system's.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("karoto-theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <title>Privacy Policy — Karoto</title>
   <meta name="description" content="Karoto doesn't collect your data. No accounts, no servers, no ads and no tracking.">
   <link rel="icon" type="image/png" href="assets/karoto-icon.png">
@@ -11,7 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="css/styles.css?v=2026-11-25">
 </head>
 <body>
 
@@ -26,6 +39,10 @@
         <a href="/#features">Features</a>
         <a href="/help">Help Center</a>
         <a href="mailto:karoto.support@gmail.com">Contact</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" data-theme-toggle>
+          <i class="ph ph-moon" aria-hidden="true"></i>
+          <i class="ph ph-sun" aria-hidden="true"></i>
+        </button>
         <a class="button" href="/#download">Download</a>
       </nav>
     </div>
@@ -156,6 +173,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/theme.js?v=2026-11-25"></script>
+  <script src="js/main.js?v=2026-11-25"></script>
 </body>
 </html>

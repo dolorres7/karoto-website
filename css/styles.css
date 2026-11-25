@@ -9,10 +9,56 @@
   --accent: #ff9230;
   --accent-wash: rgba(255, 146, 48, 0.2);
   --separator: #e6e6e6;
+  /* Quieter text, hairlines and fills, and what reads on --text. */
+  --quiet: rgba(60, 60, 67, 0.55);
+  --tertiary: rgba(60, 60, 67, 0.45);
+  --strong: #1b140f;
+  --ink: #000;
+  --on-text: #fff;
+  --hairline: rgba(27, 20, 15, 0.08);
+  --hover: rgba(0, 0, 0, 0.05);
   --radius-card: 20px;
   --column: 984px;
   --font: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
   color-scheme: light;
+}
+
+/* Dark: iOS's own dark grouped colours — a black page, #1C1C1E cards — so
+   the screenshots sit in the app's world. Set from the head of each page
+   (`data-theme`); without script, the system's choice. */
+:root[data-theme="dark"] {
+  --bg: #000;
+  --surface: #1c1c1e;
+  --text: #fff;
+  --secondary: rgba(235, 235, 245, 0.6);
+  --accent-wash: rgba(255, 146, 48, 0.24);
+  --separator: #38383a;
+  --quiet: rgba(235, 235, 245, 0.55);
+  --tertiary: rgba(235, 235, 245, 0.45);
+  --strong: #fff;
+  --ink: #fff;
+  --on-text: #000;
+  --hairline: rgba(255, 255, 255, 0.12);
+  --hover: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #000;
+    --surface: #1c1c1e;
+    --text: #fff;
+    --secondary: rgba(235, 235, 245, 0.6);
+    --accent-wash: rgba(255, 146, 48, 0.24);
+    --separator: #38383a;
+    --quiet: rgba(235, 235, 245, 0.55);
+    --tertiary: rgba(235, 235, 245, 0.45);
+    --strong: #fff;
+    --ink: #fff;
+    --on-text: #000;
+    --hairline: rgba(255, 255, 255, 0.12);
+    --hover: rgba(255, 255, 255, 0.08);
+    color-scheme: dark;
+  }
 }
 
 *,
@@ -33,6 +79,8 @@ body {
 }
 
 img { display: block; max-width: 100%; }
+/* A screenshot and its dark version: laid out as the image alone. */
+picture { display: contents; }
 [hidden] { display: none !important; }
 h1, h2, h3, p { margin: 0; }
 a { color: inherit; text-decoration: none; }
@@ -76,6 +124,26 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.16px;
 }
 .header-nav a:not(.button):hover { color: var(--accent); }
+
+/* Light or dark: the moon to switch to dark, the sun back to light. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--accent); }
+.theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+:root[data-theme="dark"] .theme-toggle .ph-moon,
+:root:not([data-theme="dark"]) .theme-toggle .ph-sun { display: none; }
 
 .button {
   display: inline-flex;
@@ -671,20 +739,20 @@ a { color: inherit; text-decoration: none; }
 .legal-date {
   font-size: 18px;
   font-weight: 600;
-  color: rgba(60, 60, 67, 0.55);
+  color: var(--quiet);
 }
 
 .legal-summary {
   font-size: 20px;
   font-weight: 700;
-  color: #1b140f;
+  color: var(--strong);
 }
 
 .legal-sections {
   display: flex;
   flex-direction: column;
   gap: 40px;
-  color: #000;
+  color: var(--ink);
 }
 
 .legal-sections section {
@@ -783,11 +851,11 @@ a { color: inherit; text-decoration: none; }
   margin-top: -8px;
   padding: 13px 21px;
   background: var(--surface);
-  border: 1px solid rgba(27, 20, 15, 0.08);
+  border: 1px solid var(--hairline);
   border-radius: 9999px;
   cursor: text;
 }
-.help-search i { font-size: 19px; color: rgba(60, 60, 67, 0.45); }
+.help-search i { font-size: 19px; color: var(--tertiary); }
 .help-search input {
   flex: 1;
   min-width: 0;
@@ -799,7 +867,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 600;
   color: var(--text);
 }
-.help-search input::placeholder { color: rgba(60, 60, 67, 0.45); }
+.help-search input::placeholder { color: var(--tertiary); }
 .help-search:focus-within { border-color: var(--accent); }
 
 .chips {
@@ -812,7 +880,7 @@ a { color: inherit; text-decoration: none; }
 
 .chip {
   padding: 8px 16px;
-  border: 1px solid #000;
+  border: 1px solid var(--ink);
   border-radius: 20px;
   background: transparent;
   color: var(--text);
@@ -821,11 +889,11 @@ a { color: inherit; text-decoration: none; }
   font-weight: 500;
   cursor: pointer;
 }
-.chip:hover { background: rgba(0, 0, 0, 0.05); }
+.chip:hover { background: var(--hover); }
 .chip.is-active {
   background: var(--text);
   border-color: var(--text);
-  color: #fff;
+  color: var(--on-text);
 }
 
 .help-sections {
