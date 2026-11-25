@@ -463,6 +463,18 @@ a { color: inherit; text-decoration: none; }
 }
 
 .device-mac { left: 0; top: 13.84%; width: 60.8%; height: 77.15%; }
+/* A pixel past the screen's opening on every side, under the bezel, so no
+   hairline of the page shows between the screenshot and the frame. Filled,
+   not covered: covering the taller box would zoom the screenshot in and
+   crop its sides. (Its 3420 × 2214 is within 0.3% of the opening's shape.) */
+.device-mac .screen {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  max-width: none;
+  object-fit: fill;
+}
 .device-mac .bezel {
   position: absolute;
   left: -15.21%;
