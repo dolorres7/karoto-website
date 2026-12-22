@@ -993,6 +993,8 @@ a { color: inherit; text-decoration: none; }
 
   .footer-top,
   .footer-bottom { flex-direction: column; align-items: flex-start; }
+  /* Stacked, the copyright line goes last, under the legal links. */
+  .footer-bottom { flex-direction: column-reverse; }
 }
 
 @media (max-width: 640px) {
